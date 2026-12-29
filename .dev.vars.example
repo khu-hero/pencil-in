@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `npm run dev`. Never commit the copy.
+# On Cloudflare, set each of these with `npx wrangler secret put NAME` instead.
+TWILIO_AUTH_TOKEN=
+APP_SECRET=
+ANTHROPIC_API_KEY=

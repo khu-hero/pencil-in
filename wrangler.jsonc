@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pencil-in",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [
+      { "name": "CALLERS", "class_name": "Caller" },
+      { "name": "DESK", "class_name": "Desk" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Caller", "Desk"] }],
+  // Settings that are not secret. Secrets go in with `wrangler secret put`: see the README.
+  "vars": {
+    "PUBLIC_URL": "",
+    "PHONE_NUMBER": "",
+    "DEFAULT_TIME_ZONE": "America/New_York",
+    "ANTHROPIC_MODEL": "",
+    "MODEL_FALLBACKS": "on",
+    "TRUST_CALLER_ID": "verified",
+    // These cap the bill. "MAX_CALLS_PER_MONTH": "0" stops every call.
+    "MAX_CALLS_PER_MONTH": "100",
+    "MAX_CALLS_PER_DAY": "20",
+    "MAX_CALLS_PER_CALLER": "10",
+    "MAX_MODEL_TURNS": "30",
+    "MAX_CALL_MINUTES": "5"
+  }
+}
